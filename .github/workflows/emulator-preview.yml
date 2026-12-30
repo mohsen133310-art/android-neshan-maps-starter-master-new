@@ -22,6 +22,19 @@ jobs:
         with:
           gradle-version: '5.6.4'
 
+      - name: Install and pin compatible Android NDK
+        shell: bash
+        run: |
+          set -e
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" --uninstall "ndk;30.0.16248370" || true
+          "$SDKMANAGER" "ndk;21.4.7075529"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/21.4.7075529" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/21.4.7075529" >> "$GITHUB_ENV"
+          printf '\nndk.dir=%s/ndk/21.4.7075529\n' "$ANDROID_HOME" >> local.properties
+          test -x "$ANDROID_HOME/ndk/21.4.7075529/ndk-build"
+
       - name: Build and launch pixmaps in Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
