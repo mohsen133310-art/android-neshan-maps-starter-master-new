@@ -12,11 +12,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java 11
+      - name: Set up Java 17 for Android SDK manager
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '11'
+          java-version: '17'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -35,6 +35,12 @@ jobs:
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/21.4.7075529" >> "$GITHUB_ENV"
           printf '\nndk.dir=%s/ndk/21.4.7075529\n' "$ANDROID_HOME" >> local.properties
           test -x "$ANDROID_HOME/ndk/21.4.7075529/ndk-build"
+
+      - name: Set up Java 11 for legacy Android Gradle plugin
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
