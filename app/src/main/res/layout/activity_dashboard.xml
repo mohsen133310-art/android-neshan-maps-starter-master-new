@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:textColor="@color/textPrimaryColor"
             android:textSize="22sp"
-            android:text="نشان"
+            android:text="pixmaps🌏"
             android:textStyle="bold"
             android:layout_marginEnd="8dp"
             app:layout_constraintEnd_toStartOf="@id/iv"
@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:textColor="@color/textPrimaryColor"
             android:textSize="12sp"
-            android:text="زیرساخت توسعه‌ی نقشه"
+            android:text="نقشه و مسیریابی"
             app:layout_constraintEnd_toStartOf="@id/iv"
             app:layout_constraintTop_toBottomOf="@id/tv1"/>
 
@@ -952,7 +952,7 @@
                     android:layout_height="match_parent"
                     android:textColor="@color/accentColor"
                     android:textSize="15sp"
-                    android:text="پلتفرم نشان"
+                    android:text="درباره pixmaps"
                     android:gravity="center"
                     android:layout_marginTop="4dp"
                     android:layout_marginBottom="4dp"
