@@ -1,0 +1,55 @@
+name: pixmaps emulator preview
+
+on:
+  workflow_dispatch:
+
+jobs:
+  emulator-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout isolated preview branch
+        uses: actions/checkout@v4
+
+      - name: Set up Java 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '5.6.4'
+
+      - name: Build and launch pixmaps in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: |
+            mkdir -p artifacts
+            gradle installDebug --no-daemon
+            adb shell monkey -p org.neshan.sample.starter.v2.amir 1
+            sleep 15
+            adb shell screencap -p /sdcard/pixmaps-screen.png
+            adb pull /sdcard/pixmaps-screen.png artifacts/pixmaps-screen.png
+            adb logcat -d -s AndroidRuntime:E > artifacts/android-runtime-errors.txt
+            if grep -q "FATAL EXCEPTION" artifacts/android-runtime-errors.txt; then
+              echo "App crashed in the emulator. See the captured runtime log."
+              exit 1
+            fi
+            if ! adb shell pidof org.neshan.sample.starter.v2.amir >/dev/null; then
+              echo "App process is not running after launch."
+              exit 1
+            fi
+
+      - name: Upload emulator screenshot and runtime log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixmaps-emulator-preview
+          path: artifacts/
+          if-no-files-found: warn
