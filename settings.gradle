@@ -1,3 +1,5 @@
+rootProject.name = 'pixmaps'
+
 include ':app'
 /*
 include ':common'
@@ -9,4 +11,3 @@ project(':directionsdk').projectDir=new File('/../../SDK_Refactor/SdkRefactor/di
 include ':mapsdk'
 project(':mapsdk').projectDir=new File('/../../SDK_Refactor/SdkRefactor/mapsdk/')
 */
-
