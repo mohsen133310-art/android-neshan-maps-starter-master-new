@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Starter App</string>
+    <string name="app_name">pixmaps</string>
     <string name="theme_standard_day">استاندارد روز</string>
     <string name="theme_standard_night">استاندارد شب</string>
     <string name="theme_neshan">نشان</string>
