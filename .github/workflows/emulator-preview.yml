@@ -1,6 +1,8 @@
 name: pixmaps emulator preview
 
 on:
+  push:
+    branches: [ emulator-preview ]
   workflow_dispatch:
 
 jobs:
